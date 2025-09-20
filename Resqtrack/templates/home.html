@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1 class="display-4 text-primary">Welcome to ResQTrack</h1>
+    <p class="lead mt-3">
+        Disaster Relief Inventory Management for fast, reliable crisis response.
+    </p>
+    <!-- Changed: Get Started goes to volunteer login -->
+    <a href="{% url 'volunteer_login' %}" class="btn btn-primary btn-lg mt-4">
+        Get Started
+    </a>
+</div>
+{% endblock %}

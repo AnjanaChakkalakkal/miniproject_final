@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-danger">Admin Dashboard</h1>
+            <p class="lead">Welcome Admin {{ user.username }}!</p>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Inventory</h5>
+                    <p class="card-text">Add, edit, or remove inventory items.</p>
+                    <a href="{% url 'manage_inventory' %}" class="btn btn-primary">Manage Items</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">View Requests</h5>
+                    <p class="card-text">Review volunteer supply requests.</p>
+                    <a href="{% url 'view_requests' %}" class="btn btn-warning">View Requests</a> 
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">User Management</h5>
+                    <p class="card-text">Manage volunteer accounts.</p>
+                    <a href="{% url 'manage_users' %}" class="btn btn-info">Manage Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}

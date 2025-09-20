@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-primary">Volunteer Dashboard</h1>
+            <p class="lead">Welcome, {{ user.username }}!</p>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        <i class="fas fa-boxes text-primary me-2"></i>View Inventory
+                    </h5>
+                    <p class="card-text flex-grow-1">Check available disaster relief supplies.</p>
+                    <a href="{% url 'volunteer_view_inventory' %}" class="btn btn-primary mt-auto">
+                        <i class="fas fa-eye me-1"></i>View Items
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        <i class="fas fa-hand-paper text-success me-2"></i>Request Supplies
+                    </h5>
+                    <p class="card-text flex-grow-1">Submit requests for needed items.</p>
+                    <a href="{% url 'view_requests' %}" class="btn btn-success mt-auto">
+                        <i class="fas fa-plus me-1"></i>Make Request
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        <i class="fas fa-user text-info me-2"></i>Profile
+                    </h5>
+                    <p class="card-text flex-grow-1">Update your volunteer information.</p>
+                    <button class="btn btn-info mt-auto" disabled>
+                        <i class="fas fa-edit me-1"></i>Edit Profile
+                    </button>
+                    <small class="text-muted mt-2">Coming Soon</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Stats</h5>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <h3 class="text-primary">{{ total_items|default:"0" }}</h3>
+                                <small class="text-muted">Total Items Available</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <h3 class="text-success">{{ user.username|title }}</h3>
+                                <small class="text-muted">Active Volunteer</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <h3 class="text-info">{{ user.date_joined|date:"M Y" }}</h3>
+                                <small class="text-muted">Member Since</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <h3 class="text-warning">Active</h3>
+                                <small class="text-muted">Status</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logout Section -->
+    <div class="mt-4 text-center">
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+            <i class="fas fa-sign-out-alt me-1"></i>Logout
+        </a>
+    </div>
+</div>
+
+<!-- Custom CSS for better appearance -->
+<style>
+.card {
+    transition: transform 0.2s;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-item {
+    padding: 1rem;
+}
+
+.stat-item h3 {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.card-title i {
+    font-size: 1.2em;
+}
+</style>
+{% endblock %}
